@@ -1,0 +1,40 @@
+# Local environment & secrets
+.env
+.env.local
+local-router/.env
+*.key
+*.pem
+*.pfx
+
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+
+# .NET & IDE
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Runtime logs, temp files, and captures
+local-router/tmp/
+**/*.log
+**/*.wav
+**/*.jpg
+**/*.png
+
+# Local model weights and vendored binaries
+models/
+tools/
+*.gguf
+*.bin
+*.onnx
+*.safetensors
+*.pt
+*.pth

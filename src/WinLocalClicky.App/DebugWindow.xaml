@@ -1,0 +1,183 @@
+<Window x:Class="WinLocalClicky.App.DebugWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinClicky Debug Dashboard"
+        Width="1200"
+        Height="780"
+        MinWidth="980"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="160" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.25*" />
+            <ColumnDefinition Width="0.9*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="14,12"
+                Margin="0,0,0,12">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button x:Name="HealthButton" Content="Health" Width="76" Height="34" Margin="0,0,8,0" Style="{StaticResource SecondaryButtonStyle}" Click="HealthButton_Click" />
+                    <Button x:Name="RestartServicesButton" Content="Restart" Width="80" Height="34" Margin="0,0,8,0" Style="{StaticResource PrimaryButtonStyle}" Click="RestartServicesButton_Click" />
+                    <Button x:Name="EmergencyStopButton" Content="Kill Services" Width="104" Height="34" Margin="0,0,8,0" Style="{StaticResource DangerActionButtonStyle}" Click="EmergencyStopButton_Click" />
+                    <Button x:Name="CaptureButton" Content="Capture" Width="80" Height="34" Margin="0,0,8,0" Style="{StaticResource SecondaryButtonStyle}" Click="CaptureButton_Click" />
+                    <Button x:Name="LocateButton" Content="Locate" Width="76" Height="34" Margin="0,0,8,0" Style="{StaticResource SecondaryButtonStyle}" Click="LocateButton_Click" />
+                    <Button x:Name="RunActionButton" Content="Run Action" Width="96" Height="34" Margin="0,0,8,0" IsEnabled="False" Style="{StaticResource SecondaryButtonStyle}" Click="RunActionButton_Click" />
+                    <Button x:Name="SpeakButton" Content="Speak" Width="76" Height="34" Style="{StaticResource SecondaryButtonStyle}" Click="SpeakButton_Click" />
+                </StackPanel>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="WinClicky Debug Dashboard"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" />
+                    <TextBlock x:Name="StatusText"
+                               Text="Ready"
+                               FontSize="12"
+                               Foreground="{StaticResource AccentHoverBrush}"
+                               Margin="0,3,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12,10"
+                Margin="0,0,0,12">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="SendPromptButton"
+                        DockPanel.Dock="Right"
+                        Content="Send"
+                        Width="84"
+                        Height="34"
+                        Margin="10,0,0,0"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="SendPromptButton_Click" />
+                <TextBox x:Name="PromptInputBox"
+                         Height="34"
+                         VerticalContentAlignment="Center"
+                         FontSize="13"
+                         Style="{StaticResource DarkTextBoxStyle}"
+                         ToolTip="Type a command and press Enter"
+                         KeyDown="PromptInputBox_KeyDown" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2"
+                Grid.Column="0"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="8"
+                Margin="0,0,12,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0"
+                           Text="LAST CAPTURE"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="4,0,0,6" />
+                <Border Grid.Row="1"
+                        Background="#020617"
+                        CornerRadius="8"
+                        ClipToBounds="True">
+                    <Image x:Name="PreviewImage" Stretch="Uniform" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Grid.Column="1"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12"
+                Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0"
+                           Text="STRUCTURED OUTPUT"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="0,0,0,6" />
+                <TextBox x:Name="OutputBox"
+                         Grid.Row="1"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         AcceptsTab="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         IsReadOnly="True"
+                         Background="#020617"
+                         Foreground="#E2E8F0"
+                         BorderBrush="#1E293B"
+                         BorderThickness="1"
+                         Padding="8" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
+                Grid.ColumnSpan="2"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12,8,12,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0"
+                           Text="LIVE TIMELINE &amp; LOG"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="0,0,0,6" />
+                <TextBox x:Name="LogBox"
+                         Grid.Row="1"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         IsReadOnly="True"
+                         Background="#020617"
+                         Foreground="#CBD5E1"
+                         BorderBrush="#1E293B"
+                         BorderThickness="1"
+                         Padding="8" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

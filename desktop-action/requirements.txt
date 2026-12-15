@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pyautogui
+pywinauto
+uiautomation
+pillow
+pydantic
